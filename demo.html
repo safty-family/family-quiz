@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Diagrams Demo</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6f3; color: #1c2b22; }
+@media (prefers-color-scheme: dark) { body { background: #101814; color: #e8f0ea; } }
+.wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 28px; margin: 8px 0 4px; }
+.sub { color: #5c6f62; margin: 0 0 18px; }
+@media (prefers-color-scheme: dark) { .sub { color: #9db3a4; } }
+.card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 16px; }
+@media (prefers-color-scheme: dark) { .card { background: #182420; } }
+.topic { display: inline-block; background: #dcf2e3; color: #1e7a45; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 5px 12px; margin-bottom: 12px; }
+@media (prefers-color-scheme: dark) { .topic { background: #1e3a2a; color: #7fd6a4; } }
+.q { font-size: 20px; line-height: 1.45; margin: 0 0 14px; }
+.diagram { text-align: center; margin: 6px 0 16px; }
+.diagram svg { max-width: 100%; height: auto; }
+.opt { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; font-size: 18px; padding: 13px 16px; margin: 0 0 10px; border: 2px solid #cdd8cf; border-radius: 12px; background: transparent; color: inherit; cursor: pointer; }
+.opt .letter { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 2px solid #cdd8cf; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.opt:hover:not(:disabled) { border-color: #2e7d4f; }
+.opt:disabled { cursor: default; }
+.opt.correct { border-color: #2e9e5b; background: #e2f5e9; }
+.opt.correct .letter { background: #2e9e5b; border-color: #2e9e5b; color: #fff; }
+.opt.wrong { border-color: #d64545; background: #fdeaea; }
+.opt.wrong .letter { background: #d64545; border-color: #d64545; color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .opt.correct { background: #14301f; }
+  .opt.wrong { background: #3a1a1a; }
+}
+.feedback { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+.feedback .good { color: #1e7a45; font-weight: 700; }
+.feedback .bad { color: #d64545; font-weight: 700; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Diagrams Demo</h1>
+  <p class="sub">Sample questions with drawings &mdash; tap an answer</p>
+  <div id="quiz"></div>
+</div>
+<script>
+const QUESTIONS = [
+{
+  topic: "Area — Asia",
+  question: "What is the area of this triangle?",
+  diagram: `<svg width="320" height="200" viewBox="0 0 320 200">
+    <polygon points="40,165 280,165 130,35" fill="rgba(46,125,79,.12)" stroke="#2e7d4f" stroke-width="2.5"/>
+    <line x1="130" y1="35" x2="130" y2="165" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <polyline points="130,150 145,150 145,165" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text x="160" y="190" font-size="17" fill="currentColor" text-anchor="middle">10 cm</text>
+    <text x="112" y="105" font-size="17" fill="currentColor" text-anchor="end">6 cm</text>
+  </svg>`,
+  options: ["60 cm²", "30 cm²", "16 cm²", "32 cm²"],
+  answer: 1,
+  explanation: "Area = 1/2 × base × height = 1/2 × 10 × 6 = 30 cm²."
+},
+{
+  topic: "Perimeter — Asia",
+  question: "What is the perimeter of this rectangle?",
+  diagram: `<svg width="320" height="190" viewBox="0 0 320 190">
+    <rect x="50" y="35" width="220" height="120" fill="rgba(46,125,79,.12)" stroke="#2e7d4f" stroke-width="2.5"/>
+    <text x="160" y="178" font-size="17" fill="currentColor" text-anchor="middle">8 cm</text>
+    <text x="38" y="100" font-size="17" fill="currentColor" text-anchor="end">5 cm</text>
+  </svg>`,
+  options: ["40 cm", "13 cm", "26 cm", "21 cm"],
+  answer: 2,
+  explanation: "Perimeter = 8 + 5 + 8 + 5 = 26 cm."
+},
+{
+  topic: "Angles — Asia",
+  question: "Find the size of angle x.",
+  diagram: `<svg width="340" height="200" viewBox="0 0 340 200">
+    <line x1="20" y1="165" x2="320" y2="165" stroke="#2e7d4f" stroke-width="2.5"/>
+    <line x1="170" y1="165" x2="229" y2="38" stroke="#2e7d4f" stroke-width="2.5"/>
+    <path d="M 215 165 A 45 45 0 0 0 189 124" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M 125 165 A 45 45 0 0 1 151 124" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text x="222" y="152" font-size="17" fill="currentColor">65°</text>
+    <text x="105" y="152" font-size="19" fill="currentColor">x</text>
+    <circle cx="170" cy="165" r="3.5" fill="currentColor"/>
+  </svg>`,
+  options: ["65°", "125°", "105°", "115°"],
+  answer: 3,
+  explanation: "Angles on a straight line add up to 180°, so x = 180 − 65 = 115°."
+},
+{
+  topic: "Bar chart — Asia",
+  question: "The chart shows books Asia read each day. How many more books did she read on Thursday than on Monday?",
+  diagram: `<svg width="340" height="230" viewBox="0 0 340 230">
+    <line x1="45" y1="15" x2="45" y2="195" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="45" y1="195" x2="330" y2="195" stroke="currentColor" stroke-width="1.5"/>
+    <g stroke="currentColor" stroke-width="0.7" opacity="0.35">
+      <line x1="45" y1="155" x2="330" y2="155"/><line x1="45" y1="115" x2="330" y2="115"/>
+      <line x1="45" y1="75" x2="330" y2="75"/><line x1="45" y1="35" x2="330" y2="35"/>
+    </g>
+    <g font-size="13" fill="currentColor" text-anchor="end">
+      <text x="40" y="199">0</text><text x="40" y="159">2</text><text x="40" y="119">4</text>
+      <text x="40" y="79">6</text><text x="40" y="39">8</text>
+    </g>
+    <rect x="65" y="115" width="42" height="80" fill="#2e7d4f"/>
+    <rect x="135" y="55" width="42" height="140" fill="#2e7d4f"/>
+    <rect x="205" y="95" width="42" height="100" fill="#2e7d4f"/>
+    <rect x="275" y="15" width="42" height="180" fill="#2e7d4f"/>
+    <g font-size="14" fill="currentColor" text-anchor="middle">
+      <text x="86" y="215">Mon</text><text x="156" y="215">Tue</text>
+      <text x="226" y="215">Wed</text><text x="296" y="215">Thu</text>
+    </g>
+  </svg>`,
+  options: ["5", "4", "9", "13"],
+  answer: 0,
+  explanation: "Thursday = 9 books, Monday = 4 books. 9 − 4 = 5 more books."
+},
+{
+  topic: "Pythagoras — Sandy",
+  question: "Find the length of the hypotenuse.",
+  diagram: `<svg width="320" height="230" viewBox="0 0 320 230">
+    <polygon points="60,195 260,195 60,45" fill="rgba(46,125,79,.12)" stroke="#2e7d4f" stroke-width="2.5"/>
+    <polyline points="60,175 80,175 80,195" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text x="160" y="220" font-size="17" fill="currentColor" text-anchor="middle">8 cm</text>
+    <text x="48" y="125" font-size="17" fill="currentColor" text-anchor="end">6 cm</text>
+    <text x="175" y="105" font-size="19" fill="currentColor">?</text>
+  </svg>`,
+  options: ["14 cm", "10 cm", "48 cm", "9 cm"],
+  answer: 1,
+  explanation: "√(6² + 8²) = √(36 + 64) = √100 = 10 cm."
+},
+{
+  topic: "Circles — Sandy",
+  question: "What is the circumference of this circle, to 1 decimal place?",
+  diagram: `<svg width="300" height="220" viewBox="0 0 300 220">
+    <circle cx="150" cy="110" r="85" fill="rgba(46,125,79,.12)" stroke="#2e7d4f" stroke-width="2.5"/>
+    <line x1="150" y1="110" x2="210" y2="50" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="150" cy="110" r="3.5" fill="currentColor"/>
+    <text x="185" y="72" font-size="17" fill="currentColor">7 cm</text>
+  </svg>`,
+  options: ["22.0 cm", "154.0 cm", "44.0 cm", "49.0 cm"],
+  answer: 2,
+  explanation: "Circumference = 2 × π × 7 = 44.0 cm."
+}
+];
+
+const quiz = document.getElementById("quiz");
+QUESTIONS.forEach(function(q, qi) {
+  const card = document.createElement("div");
+  card.className = "card";
+  let html = '<span class="topic">' + q.topic + '</span>' +
+    '<p class="q">' + q.question + '</p>' +
+    '<div class="diagram">' + q.diagram + '</div>';
+  q.options.forEach(function(opt, oi) {
+    html += '<button class="opt" data-q="' + qi + '" data-o="' + oi + '">' +
+      '<span class="letter">' + "ABCD"[oi] + '</span><span>' + opt + '</span></button>';
+  });
+  html += '<div class="feedback hidden" id="fb-' + qi + '"></div>';
+  card.innerHTML = html;
+  quiz.appendChild(card);
+});
+
+quiz.addEventListener("click", function(e) {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  const qi = +btn.dataset.q, oi = +btn.dataset.o;
+  const q = QUESTIONS[qi];
+  const card = btn.closest(".card");
+  card.querySelectorAll(".opt").forEach(function(b) {
+    b.disabled = true;
+    if (+b.dataset.o === q.answer) b.classList.add("correct");
+  });
+  if (oi !== q.answer) btn.classList.add("wrong");
+  const fb = document.getElementById("fb-" + qi);
+  fb.classList.remove("hidden");
+  fb.innerHTML = (oi === q.answer
+    ? '<span class="good">Correct!</span> '
+    : '<span class="bad">Not quite.</span> ') + q.explanation;
+});
+</script>
+</body>
+</html>
