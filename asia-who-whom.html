@@ -56,7 +56,7 @@ const parts=[
 "______ are you waiting for?"]},
 {t:"Part 3 – Correct the Mistake (3 Marks)",ar:"صححي الكلمة الغلط — اختاري الكلمة الصحيحة",qs:[
 "The boy <b>whom</b> won the competition is my brother.",
-"The girl <b>who</b> I called yesterday is my friend.",
+"The girl ______ called me yesterday is my friend.",
 "<b>Whom</b> is your favorite singer?"]},
 {t:"Part 4 – Challenge! (3 Marks)",ar:"اختاري الإجابة، وفكري في السبب: هل هي He/She ولا Him/Her؟",qs:[
 "The teacher ______ teaches English is very clever.",
@@ -64,7 +64,7 @@ const parts=[
 "The girl ______ gave me the book is my best friend."]}
 ];
 // encoded answers (0=Who,1=Whom), not shown before submit
-const key=atob("MCwwLDEsMSwxLDAsMSwxLDAsMSwwLDEsMCwxLDAsMSwwLDAsMSww").split(",").map(Number);
+const key=atob("MCwwLDEsMSwxLDAsMSwxLDAsMSwwLDEsMCwxLDAsMCwwLDAsMSww").split(",").map(Number);
 let n=0,answers={};
 const quiz=document.getElementById('quiz');
 parts.forEach(p=>{
@@ -97,7 +97,7 @@ document.getElementById('submit').onclick=()=>{
  }
  const r=document.getElementById('result');r.style.display='block';
  r.innerHTML=`Score: ${score} / 20 ${score>=18?'🌟 Excellent!':score>=14?'👏 Very good!':'💪 Good try — review the green answers!'}
- <div class="note ar">ملحوظة سؤال 16: كلمة Who شائعة في الكلام اليومي، لكن Whom هي المطلوبة في اختبار القواعد الرسمي.</div>`;
+ `;
  document.getElementById('submit').style.display='none';
  document.getElementById('again').style.display='block';
  r.scrollIntoView({behavior:'smooth'});done=true;};
