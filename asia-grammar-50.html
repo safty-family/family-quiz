@@ -72,7 +72,33 @@ h1 { font-size: 28px; margin: 8px 0 4px; }
 </div>
 <script>
 const QUESTIONS = [{"type": "verb", "question": "Our class <b><u>collected</u></b> plastic bottles for the recycling project.", "options": {"A": "Intransitive", "B": "Transitive"}, "answer": "B", "id": 1}, {"type": "who", "question": "The classmate ______ I chose as my partner is good at drawing.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "id": 2}, {"type": "who", "question": "The neighbour ______ repaired our gate is an engineer.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "id": 3}, {"type": "det", "question": "<b>Neither</b> team scored a goal in the first half.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "A", "id": 4}, {"type": "verb", "question": "The stars <b><u>shone</u></b> brightly over the quiet desert camp.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "B", "id": 5}, {"type": "det", "question": "<b>Neither</b> of the twins forgot their homework today.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "B", "id": 6}, {"type": "verb", "question": "The chef <b><u>tasted</u></b> the soup carefully before serving it to the guests.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "A", "id": 7}, {"type": "det", "question": "<b>All</b> of the lights went out during the storm.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "B", "id": 8}, {"type": "det", "question": "<b>Some</b> children chose the red paint for their posters.", "options": {"A": "Pronoun", "B": "Determiner"}, "answer": "B", "id": 9}, {"type": "det", "question": "<b>All</b> visitors must sign their names at the school office.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "A", "id": 10}, {"type": "who", "question": "______ did the principal invite to speak at assembly?", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "id": 11}, {"type": "verb", "question": "The goalkeeper <b><u>caught</u></b> the fast penalty kick with both hands.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "A", "id": 12}, {"type": "verb", "question": "Lina <b><u>wrote</u></b> a short poem about the sea for the school magazine.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "A", "id": 13}, {"type": "who", "question": "To ______ should I return this lost notebook?", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "id": 14}, {"type": "who", "question": "The visitor ______ the guard welcomed at the entrance was a famous author.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "id": 15}, {"type": "det", "question": "<b>Each</b> of the contestants received a certificate of participation from the principal.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "B", "id": 16}, {"type": "who", "question": "______ won the spelling competition last week?", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "id": 17}, {"type": "det", "question": "Please make sure <b>both</b> doors are locked before you leave the building.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "A", "id": 18}, {"type": "who", "question": "______ is the captain of your school football team?", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "id": 19}, {"type": "det", "question": "<b>None</b> of the runners gave up during the long race.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "B", "id": 20}, {"type": "verb", "question": "Maya <b><u>baked</u></b> a tray of chocolate chip cookies for the class party.", "options": {"A": "Intransitive", "B": "Transitive"}, "answer": "B", "id": 21}, {"type": "who", "question": "The librarian ______ helped us find the atlas was very patient.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "id": 22}, {"type": "det", "question": "<b>Each</b> player received a medal after the final match.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "A", "id": 23}, {"type": "verb", "question": "The express train <b><u>arrived</u></b> at the central station ten minutes early.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "B", "id": 24}, {"type": "verb", "question": "The tired hikers <b><u>rested</u></b> beside the river after the long climb.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "B", "id": 25}, {"type": "who", "question": "The scientist ______ we interviewed studies desert animals.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "id": 26}, {"type": "verb", "question": "The firefighters <b><u>rescued</u></b> the cat from the tall palm tree.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "A", "id": 27}, {"type": "det", "question": "<b>Either</b> of the two roads leads to the village.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "B", "id": 28}, {"type": "verb", "question": "The mechanic <b><u>repaired</u></b> the broken bicycle before the weekend race.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "A", "id": 29}, {"type": "verb", "question": "The school bell <b><u>rang</u></b> at the end of the final lesson.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "B", "id": 30}, {"type": "det", "question": "<b>Some</b> of the sandwiches were made with cheese and tomatoes.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "B", "id": 31}, {"type": "det", "question": "Did <b>any</b> student see the missing blue folder?", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "A", "id": 32}, {"type": "det", "question": "After the science fair ended, <b>several</b> stayed behind to help clean the auditorium.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "B", "id": 33}, {"type": "det", "question": "<b>Few</b> pupils knew the answer to the difficult riddle.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "A", "id": 34}, {"type": "verb", "question": "During the winter months, many desert reptiles <b><u>sleep</u></b> underground.", "options": {"A": "Intransitive", "B": "Transitive"}, "answer": "A", "id": 35}, {"type": "verb", "question": "After the heavy rain stopped, the children <b><u>laughed</u></b> loudly in the schoolyard.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "B", "id": 36}, {"type": "verb", "id": 37, "twoStep": true, "question": "The old wooden door creaked loudly when the wind pushed it open.", "steps": [{"prompt": "Step 1 of 2 — Choose the main verb.", "options": {"A": "pushed", "B": "creaked"}, "answer": "B"}, {"prompt": "Step 2 of 2 — Is <b><u>creaked</u></b> transitive or intransitive?", "options": {"A": "Intransitive", "B": "Transitive"}, "answer": "A"}], "options": {"A": "Intransitive", "B": "Transitive"}, "answer": "A"}, {"type": "verb", "question": "The little puppy <b><u>ran</u></b> happily around the garden all afternoon.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "B", "id": 38}, {"type": "det", "question": "<b>Both</b> of my sisters play the piano very well.", "options": {"A": "Pronoun", "B": "Determiner"}, "answer": "A", "id": 39}, {"type": "verb", "question": "A bright comet <b><u>appeared</u></b> above the mountains just after sunset.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "B", "id": 40}, {"type": "det", "question": "We checked <b>every</b> desk in the classroom before the lesson began.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "A", "id": 41}, {"type": "verb", "question": "The young gardener <b><u>planted</u></b> tomato seeds in neat rows behind the school.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "A", "id": 42}, {"type": "det", "question": "Did <b>any</b> of you hear the announcement this morning?", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "B", "id": 43}, {"type": "who", "question": "The artist ______ painted this mural lives in our town.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "id": 44}, {"type": "verb", "question": "Our science teacher <b><u>explained</u></b> the water cycle using a colourful diagram.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "A", "id": 45}, {"type": "verb", "question": "Sara <b><u>borrowed</u></b> three adventure books from the school library.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "A", "id": 46}, {"type": "verb", "question": "The baby birds <b><u>chirped</u></b> softly from their nest in the old tree.", "options": {"A": "Transitive", "B": "Intransitive"}, "answer": "B", "id": 47}, {"type": "det", "question": "<b>Either</b> answer is acceptable in this exercise.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "A", "id": 48}, {"type": "det", "question": "<b>Many</b> students brought their own reusable water bottles to the field trip.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "A", "id": 49}, {"type": "det", "question": "<b>Few</b> of the apples in the basket were ripe.", "options": {"A": "Determiner", "B": "Pronoun"}, "answer": "B", "id": 50}];
-let state = {answers:{}, current:0, done:false};
+const STORAGE_KEY = "asia-grammar-50-progress-v1";
+function loadState(){
+  try{
+    const s=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(s&&typeof s==="object"&&s.answers&&typeof s.answers==="object"){
+      const clean={};
+      QUESTIONS.forEach(q=>{
+        const a=s.answers[q.id];
+        if(q.twoStep){
+          if(a&&typeof a==="object"){
+            const o={};
+            if(a.step1==="A"||a.step1==="B")o.step1=a.step1;
+            if(a.step2==="A"||a.step2==="B")o.step2=a.step2;
+            if(o.step1||o.step2)clean[q.id]=o;
+          }
+        }else if(a==="A"||a==="B")clean[q.id]=a;
+      });
+      let current=Number.isInteger(s.current)?s.current:0;
+      current=Math.max(0,Math.min(current,QUESTIONS.length));
+      const done=s.done===true||current>=QUESTIONS.length;
+      return {answers:clean,current:done?QUESTIONS.length:current,done:done};
+    }
+  }catch(e){}
+  return {answers:{},current:0,done:false};
+}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}}
+let state = loadState();
 function $(id){return document.getElementById(id);}
 function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML;}
 function isCorrect(q){const a=state.answers[q.id];if(q.twoStep)return !!a&&a.step1===q.steps[0].answer&&a.step2===q.steps[1].answer;return a===q.answer;}
@@ -99,7 +125,7 @@ function render(){
       const l=document.createElement("span");l.className="letter";l.textContent=letter;
       const t=document.createElement("span");t.textContent=step.options[letter];
       b.appendChild(l);b.appendChild(t);
-      if(!pickedStep)b.onclick=()=>{const a=state.answers[q.id]||{};if(stepIndex===0)a.step1=letter;else a.step2=letter;state.answers[q.id]=a;render();};
+      if(!pickedStep)b.onclick=()=>{const a=state.answers[q.id]||{};if(stepIndex===0)a.step1=letter;else a.step2=letter;state.answers[q.id]=a;saveState();render();};
       box.appendChild(b);
     });
     const fb2=$("q-feedback"),next2=$("btn-next");
@@ -118,7 +144,7 @@ function render(){
     const l=document.createElement("span");l.className="letter";l.textContent=letter;
     const t=document.createElement("span");t.textContent=q.options[letter];
     b.appendChild(l);b.appendChild(t);
-    if(!picked)b.onclick=()=>{state.answers[q.id]=letter;render();};
+    if(!picked)b.onclick=()=>{state.answers[q.id]=letter;saveState();render();};
     box.appendChild(b);
   });
   const fb=$("q-feedback"),next=$("btn-next");
@@ -128,8 +154,8 @@ function render(){
     fb.innerHTML=picked===q.answer?'<span class="good">Correct!</span>':'<span class="bad">Not quite.</span>';
   }else{fb.classList.add("hidden");next.classList.add("hidden");}
 }
-$("btn-next").onclick=()=>{state.current++;if(state.current>=QUESTIONS.length)state.done=true;render();};
-$("btn-again").onclick=()=>{state={answers:{},current:0,done:false};render();};
+$("btn-next").onclick=()=>{state.current++;if(state.current>=QUESTIONS.length)state.done=true;saveState();render();};
+$("btn-again").onclick=()=>{state={answers:{},current:0,done:false};try{localStorage.removeItem(STORAGE_KEY);}catch(e){}render();};
 function showResults(){
   $("quiz-view").classList.add("hidden");$("results-view").classList.remove("hidden");
   const score=scoreSoFar();

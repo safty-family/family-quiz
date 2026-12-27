@@ -71,7 +71,26 @@ h1 { font-size: 28px; margin: 8px 0 4px; }
 </div>
 <script>
 const QUESTIONS = [{"id": 1, "question": "______ is your English teacher?", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 2, "question": "The girl ______ helped me is very kind.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 3, "question": "The boy ______ I invited is my cousin.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 4, "question": "______ did you see at the mall?", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 5, "question": "The student ______ the teacher gave a prize to was very happy.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 6, "question": "The man ______ lives next door is a doctor.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 7, "question": "To ______ did you send the message?", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 8, "question": "The woman ______ we met yesterday is a famous writer.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 9, "question": "The person ______ called me is my uncle.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 10, "question": "The friend ______ I visited yesterday was sick.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 11, "question": "______ is responsible for this mistake?", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 12, "question": "The student to ______ the teacher gave a gift was happy.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 13, "question": "The doctor ______ treated my mother was very nice.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 14, "question": "______ are you waiting for?", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 15, "question": "The boy ______ won the competition is my brother.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 16, "question": "The girl ______ called me yesterday is my friend.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 17, "question": "______ is your favorite singer?", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 18, "question": "The teacher ______ teaches English is very clever.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 19, "question": "The student ______ the principal praised received a certificate.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 20, "question": "The girl ______ gave me the book is my best friend.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}];
-let state = {answers:{}, current:0, done:false};
+const STORAGE_KEY = "asia-who-whom-progress-v1";
+function loadState(){
+  try{
+    const s=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(s&&typeof s==="object"&&s.answers&&typeof s.answers==="object"){
+      const clean={};
+      QUESTIONS.forEach(q=>{
+        const a=s.answers[q.id];
+        if(a==="A"||a==="B")clean[q.id]=a;
+      });
+      let current=Number.isInteger(s.current)?s.current:0;
+      current=Math.max(0,Math.min(current,QUESTIONS.length));
+      const done=s.done===true||current>=QUESTIONS.length;
+      return {answers:clean,current:done?QUESTIONS.length:current,done:done};
+    }
+  }catch(e){}
+  return {answers:{},current:0,done:false};
+}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}}
+let state = loadState();
 function $(id){return document.getElementById(id);}
 function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML;}
 function scoreSoFar(){let n=0;QUESTIONS.forEach(q=>{if(state.answers[q.id]===q.answer)n++;});return n;}
@@ -92,7 +111,7 @@ function render(){
     const l=document.createElement("span");l.className="letter";l.textContent=letter;
     const t=document.createElement("span");t.textContent=q.options[letter];
     b.appendChild(l);b.appendChild(t);
-    if(!picked)b.onclick=()=>{state.answers[q.id]=letter;render();};
+    if(!picked)b.onclick=()=>{state.answers[q.id]=letter;saveState();render();};
     box.appendChild(b);
   });
   const fb=$("q-feedback"),next=$("btn-next");
@@ -102,8 +121,8 @@ function render(){
     fb.innerHTML=picked===q.answer?'<span class="good">Correct!</span>':'<span class="bad">Not quite.</span>';
   }else{fb.classList.add("hidden");next.classList.add("hidden");}
 }
-$("btn-next").onclick=()=>{state.current++;if(state.current>=QUESTIONS.length)state.done=true;render();};
-$("btn-again").onclick=()=>{state={answers:{},current:0,done:false};render();};
+$("btn-next").onclick=()=>{state.current++;if(state.current>=QUESTIONS.length)state.done=true;saveState();render();};
+$("btn-again").onclick=()=>{state={answers:{},current:0,done:false};try{localStorage.removeItem(STORAGE_KEY);}catch(e){}render();};
 function showResults(){
   $("quiz-view").classList.add("hidden");$("results-view").classList.remove("hidden");
   const score=scoreSoFar();
