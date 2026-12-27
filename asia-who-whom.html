@@ -21,8 +21,6 @@ h1 { font-size: 28px; margin: 8px 0 4px; }
 .bar > div { height: 100%; background: #2e7d4f; width: 0%; transition: width .3s; }
 .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
 @media (prefers-color-scheme: dark) { .card { background: #182420; } }
-.topic { display: inline-block; background: #dcf2e3; color: #1e7a45; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 5px 12px; margin-bottom: 12px; }
-@media (prefers-color-scheme: dark) { .topic { background: #1e3a2a; color: #7fd6a4; } }
 .q { font-size: 22px; line-height: 1.45; margin: 0 0 18px; }
 .diagram { text-align: center; margin: 0 0 16px; }
 .diagram svg { max-width: 100%; height: auto; }
@@ -47,18 +45,15 @@ h1 { font-size: 28px; margin: 8px 0 4px; }
 .big { font-size: 40px; font-weight: 800; margin: 8px 0; }
 .muted { color: #5c6f62; }
 @media (prefers-color-scheme: dark) { .muted { color: #9db3a4; } }
-ul.topics { line-height: 1.8; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Asia's English Quiz</h1>
-  <p class="sub">Who vs Whom · 20 questions · Remember: Who = He/She · Whom = Him/Her</p>
   <div id="quiz-view">
     <div class="top"><div id="q-count"></div><div class="score" id="score-pill">Score: 0</div></div>
     <div class="bar"><div id="bar-fill"></div></div>
     <div class="card">
-      <span class="topic" id="q-topic"></span>
       <p class="q" id="q-text"></p>
       <div id="q-opts"></div>
       <div class="feedback hidden" id="q-feedback"></div>
@@ -69,15 +64,13 @@ ul.topics { line-height: 1.8; }
     <div class="card">
       <h2 style="margin-top:0">Your result</h2>
       <div class="big" id="r-score"></div>
-      <p class="muted" id="r-note"></p>
-      <div id="r-topics"></div>
       <a class="btn wa" id="btn-send" target="_blank" rel="noopener">Send my score to Baba</a>
       <button class="btn" id="btn-again">Try again</button>
     </div>
   </div>
 </div>
 <script>
-const QUESTIONS = [{"id": 1, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "______ is your English teacher?", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject. You can answer: He/She is my teacher."}, {"id": 2, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "The girl ______ helped me is very kind.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of helped. She helped me."}, {"id": 3, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "The boy ______ I invited is my cousin.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "Whom is the object of invited. I invited him."}, {"id": 4, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "______ did you see at the mall?", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "Whom is the object of see. You saw him/her."}, {"id": 5, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "The student ______ the teacher gave a prize to was very happy.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "The teacher gave a prize to him/her, so use whom."}, {"id": 6, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "The man ______ lives next door is a doctor.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of lives. He lives next door."}, {"id": 7, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "To ______ did you send the message?", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "After to, use whom. You sent it to him/her."}, {"id": 8, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "The woman ______ we met yesterday is a famous writer.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "Whom is the object of met. We met her."}, {"id": 9, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "The person ______ called me is my uncle.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of called. He called me."}, {"id": 10, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "The friend ______ I visited yesterday was sick.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "Whom is the object of visited. I visited him/her."}, {"id": 11, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "______ is responsible for this mistake?", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject. He/She is responsible."}, {"id": 12, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "The student to ______ the teacher gave a gift was happy.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "After to, use whom. The teacher gave a gift to him/her."}, {"id": 13, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "The doctor ______ treated my mother was very nice.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of treated. He/She treated my mother."}, {"id": 14, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "______ are you waiting for?", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "You are waiting for him/her, so use whom."}, {"id": 15, "topic": "Part 3 \u00b7 Correct the Mistake", "question": "Choose the correct word: The boy ______ won the competition is my brother.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of won. He won."}, {"id": 16, "topic": "Part 3 \u00b7 Correct the Mistake", "question": "Choose the correct word: The girl ______ called me yesterday is my friend.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of called. She called me."}, {"id": 17, "topic": "Part 3 \u00b7 Correct the Mistake", "question": "Choose the correct word: ______ is your favorite singer?", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject. He/She is your favorite singer."}, {"id": 18, "topic": "Part 4 \u00b7 Challenge", "question": "The teacher ______ teaches English is very clever.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of teaches. He/She teaches English."}, {"id": 19, "topic": "Part 4 \u00b7 Challenge", "question": "The student ______ the principal praised received a certificate.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "Whom is the object of praised. The principal praised him/her."}, {"id": 20, "topic": "Part 4 \u00b7 Challenge", "question": "The girl ______ gave me the book is my best friend.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of gave. She gave me the book."}];
+const QUESTIONS = [{"id": 1, "question": "______ is your English teacher?", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 2, "question": "The girl ______ helped me is very kind.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 3, "question": "The boy ______ I invited is my cousin.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 4, "question": "______ did you see at the mall?", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 5, "question": "The student ______ the teacher gave a prize to was very happy.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 6, "question": "The man ______ lives next door is a doctor.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 7, "question": "To ______ did you send the message?", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 8, "question": "The woman ______ we met yesterday is a famous writer.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 9, "question": "The person ______ called me is my uncle.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 10, "question": "The friend ______ I visited yesterday was sick.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 11, "question": "______ is responsible for this mistake?", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 12, "question": "The student to ______ the teacher gave a gift was happy.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 13, "question": "The doctor ______ treated my mother was very nice.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 14, "question": "______ are you waiting for?", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 15, "question": "The boy ______ won the competition is my brother.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 16, "question": "The girl ______ called me yesterday is my friend.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 17, "question": "______ is your favorite singer?", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 18, "question": "The teacher ______ teaches English is very clever.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}, {"id": 19, "question": "The student ______ the principal praised received a certificate.", "options": {"A": "Who", "B": "Whom"}, "answer": "B"}, {"id": 20, "question": "The girl ______ gave me the book is my best friend.", "options": {"A": "Who", "B": "Whom"}, "answer": "A"}];
 let state = {answers:{}, current:0, done:false};
 function $(id){return document.getElementById(id);}
 function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML;}
@@ -89,7 +82,6 @@ function render(){
   $("q-count").textContent="Question "+(state.current+1)+" of "+QUESTIONS.length;
   $("score-pill").textContent="Score: "+scoreSoFar();
   $("bar-fill").style.width=(state.current/QUESTIONS.length*100)+"%";
-  $("q-topic").textContent=q.topic;
   $("q-text").textContent=q.question;
   const box=$("q-opts");box.innerHTML="";
   const picked=state.answers[q.id];
@@ -107,7 +99,7 @@ function render(){
   if(picked){
     fb.classList.remove("hidden");next.classList.remove("hidden");
     next.textContent=state.current===QUESTIONS.length-1?"See my result":"Next";
-    fb.innerHTML=picked===q.answer?'<span class="good">Correct! Well done.</span><br>'+esc(q.explanation):'<span class="bad">Not quite.</span> The correct answer is '+q.options[q.answer]+'.<br>'+esc(q.explanation);
+    fb.innerHTML=picked===q.answer?'<span class="good">Correct!</span>':'<span class="bad">Not quite.</span>';
   }else{fb.classList.add("hidden");next.classList.add("hidden");}
 }
 $("btn-next").onclick=()=>{state.current++;if(state.current>=QUESTIONS.length)state.done=true;render();};
@@ -116,13 +108,7 @@ function showResults(){
   $("quiz-view").classList.add("hidden");$("results-view").classList.remove("hidden");
   const score=scoreSoFar();
   $("r-score").textContent=score+" / "+QUESTIONS.length;
-  const wrong=QUESTIONS.filter(q=>state.answers[q.id]!==q.answer);
-  const topics=[];wrong.forEach(q=>{if(!topics.includes(q.topic))topics.push(q.topic);});
-  if(topics.length===0){$("r-note").textContent="Amazing — you got everything right!";$("r-topics").innerHTML="";}
-  else{$("r-note").textContent="Topics to practise:";$("r-topics").innerHTML="<ul class='topics'>"+topics.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul>";}
-  let msg="Hi Baba! I finished my English quiz (Who vs Whom): Asia — "+score+"/"+QUESTIONS.length+".";
-  msg+=topics.length===0?" I got everything right!":" Topics to practise: "+topics.join(", ")+".";
-  $("btn-send").href="https://wa.me/?text="+encodeURIComponent(msg);
+  $("btn-send").href="https://wa.me/?text="+encodeURIComponent("Hi Baba! I finished my English quiz (Who vs Whom): Asia — "+score+"/"+QUESTIONS.length+".");
 }
 render();
 </script>
