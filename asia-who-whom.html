@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asia — Who vs Whom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17233b;font-size:19px;line-height:1.5}
+.wrap{max-width:760px;margin:auto;padding:20px 14px 50px}
+.card{background:#fff;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 3px 14px #0002}
+h1{text-align:center;margin:8px 0 2px;font-size:34px}.sub{text-align:center;color:#52627d;margin:0}
+.remember{background:#fff7d6;border:2px solid #f2c94c;text-align:center;font-size:21px}
+.ar{direction:rtl;text-align:right;font-family:Arial,sans-serif}
+label{font-weight:bold}input[type=text]{width:100%;padding:12px;font-size:19px;border:2px solid #b9c6da;border-radius:10px;margin:6px 0 14px}
+h2{font-size:23px;margin:0 0 6px}.q{padding:16px 0;border-top:1px solid #e3e9f2}.q:first-of-type{border-top:0}
+.opts{display:flex;gap:10px;margin-top:10px}.opts button{flex:1;padding:13px;font-size:20px;font-weight:bold;border:2px solid #7aa2d6;background:#eef5ff;border-radius:12px;cursor:pointer}
+.opts button.sel{background:#2563eb;color:#fff;border-color:#2563eb}
+.opts button.right{background:#16803c!important;color:#fff!important;border-color:#16803c!important}
+.opts button.wrong{background:#d92d20!important;color:#fff!important;border-color:#d92d20!important}
+.feedback{display:none;margin-top:8px;font-weight:bold}.ok{color:#16803c}.bad{color:#d92d20}
+#submit,#again{width:100%;padding:16px;font-size:22px;font-weight:bold;border:0;border-radius:14px;background:#2563eb;color:#fff;cursor:pointer}
+#again{display:none;background:#52627d;margin-top:12px}
+#result{display:none;text-align:center;font-size:26px;font-weight:bold}
+.note{color:#52627d;font-size:17px}
+</style>
+</head>
+<body><div class="wrap">
+<div class="card"><h1>WHO vs WHOM</h1><p class="sub">English Grammar Worksheet • Asia 🌸</p>
+<p class="ar">اختاري الإجابة الصحيحة في كل سؤال، وبعد ما تخلصي الـ20 سؤال دوسي «سلّمي الإجابات» عشان تشوفي نتيجتك.</p>
+<label>Name:</label><input type="text" id="name" placeholder="Asia">
+<label>Date:</label><input type="text" id="date"></div>
+
+<div class="card remember"><b>Remember:</b><br>Who = He / She<br>Whom = Him / Her</div>
+<div id="quiz"></div>
+<div class="card" id="result"></div>
+<button id="submit">سلّمي الإجابات ✓ Submit</button>
+<button id="again">حاولي مرة تانية ↻ Try Again</button>
+</div>
+<script>
+const parts=[
+{t:"Part 1 – Choose Who or Whom (8 Marks)",ar:"اختاري Who أو Whom",qs:[
+"______ is your English teacher?",
+"The girl ______ helped me is very kind.",
+"The boy ______ I invited is my cousin.",
+"______ did you see at the mall?",
+"The student ______ the teacher gave a prize to was very happy.",
+"The man ______ lives next door is a doctor.",
+"To ______ did you send the message?",
+"The woman ______ we met yesterday is a famous writer."]},
+{t:"Part 2 – Complete the Sentences (6 Marks)",ar:"اكتبي Who أو Whom في الفراغ — هنا اختاريها بالضغط عليها",qs:[
+"The person ______ called me is my uncle.",
+"The friend ______ I visited yesterday was sick.",
+"______ is responsible for this mistake?",
+"The student to ______ the teacher gave a gift was happy.",
+"The doctor ______ treated my mother was very nice.",
+"______ are you waiting for?"]},
+{t:"Part 3 – Correct the Mistake (3 Marks)",ar:"صححي الكلمة الغلط — اختاري الكلمة الصحيحة",qs:[
+"The boy <b>whom</b> won the competition is my brother.",
+"The girl <b>who</b> I called yesterday is my friend.",
+"<b>Whom</b> is your favorite singer?"]},
+{t:"Part 4 – Challenge! (3 Marks)",ar:"اختاري الإجابة، وفكري في السبب: هل هي He/She ولا Him/Her؟",qs:[
+"The teacher ______ teaches English is very clever.",
+"The student ______ the principal praised received a certificate.",
+"The girl ______ gave me the book is my best friend."]}
+];
+// encoded answers (0=Who,1=Whom), not shown before submit
+const key=atob("MCwwLDEsMSwxLDAsMSwxLDAsMSwwLDEsMCwxLDAsMSwwLDAsMSww").split(",").map(Number);
+let n=0,answers={};
+const quiz=document.getElementById('quiz');
+parts.forEach(p=>{
+ const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<h2>${p.t}</h2><p class="ar">${p.ar}</p>`;
+ p.qs.forEach(q=>{n++;const i=n;
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<div><b>${i}.</b> ${q}</div><div class="opts">
+   <button data-q="${i}" data-v="0">Who</button><button data-q="${i}" data-v="1">Whom</button></div>
+   <div class="feedback" id="f${i}"></div>`;
+  c.appendChild(d);});
+ quiz.appendChild(c);});
+document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+ const q=b.dataset.q;answers[q]=+b.dataset.v;
+ document.querySelectorAll(`button[data-q="${q}"]`).forEach(x=>x.classList.toggle('sel',x===b));});
+document.getElementById('date').value=new Date().toLocaleDateString('en-GB');
+let done=false;
+document.getElementById('submit').onclick=()=>{
+ if(Object.keys(answers).length<20){alert('لسه فيه أسئلة ما اتجاوبتش — كمّلي الـ20 سؤال الأول 🌸');return;}
+ let score=0;
+ for(let i=1;i<=20;i++){
+  const right=answers[i]===key[i-1];if(right)score++;
+  document.querySelectorAll(`button[data-q="${i}"]`).forEach(x=>{
+   x.disabled=true;
+   if(+x.dataset.v===key[i-1])x.classList.add('right');
+   else if(+x.dataset.v===answers[i])x.classList.add('wrong');});
+  const f=document.getElementById('f'+i);f.style.display='block';
+  f.className='feedback '+(right?'ok':'bad');
+  f.textContent=right?'✓ Correct! أحسنتِ':'✗ Correct answer: '+(key[i-1]?'Whom':'Who');
+ }
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`Score: ${score} / 20 ${score>=18?'🌟 Excellent!':score>=14?'👏 Very good!':'💪 Good try — review the green answers!'}
+ <div class="note ar">ملحوظة سؤال 16: كلمة Who شائعة في الكلام اليومي، لكن Whom هي المطلوبة في اختبار القواعد الرسمي.</div>`;
+ document.getElementById('submit').style.display='none';
+ document.getElementById('again').style.display='block';
+ r.scrollIntoView({behavior:'smooth'});done=true;};
+document.getElementById('again').onclick=()=>location.reload();
+</script></body></html>
