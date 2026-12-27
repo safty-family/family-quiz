@@ -1,105 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asia — Who vs Whom</title>
+<title>Asia's English Quiz — Who vs Whom</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17233b;font-size:19px;line-height:1.5}
-.wrap{max-width:760px;margin:auto;padding:20px 14px 50px}
-.card{background:#fff;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 3px 14px #0002}
-h1{text-align:center;margin:8px 0 2px;font-size:34px}.sub{text-align:center;color:#52627d;margin:0}
-.remember{background:#fff7d6;border:2px solid #f2c94c;text-align:center;font-size:21px}
-.ar{direction:rtl;text-align:right;font-family:Arial,sans-serif}
-label{font-weight:bold}input[type=text]{width:100%;padding:12px;font-size:19px;border:2px solid #b9c6da;border-radius:10px;margin:6px 0 14px}
-h2{font-size:23px;margin:0 0 6px}.q{padding:16px 0;border-top:1px solid #e3e9f2}.q:first-of-type{border-top:0}
-.opts{display:flex;gap:10px;margin-top:10px}.opts button{flex:1;padding:13px;font-size:20px;font-weight:bold;border:2px solid #7aa2d6;background:#eef5ff;border-radius:12px;cursor:pointer}
-.opts button.sel{background:#2563eb;color:#fff;border-color:#2563eb}
-.opts button.right{background:#16803c!important;color:#fff!important;border-color:#16803c!important}
-.opts button.wrong{background:#d92d20!important;color:#fff!important;border-color:#d92d20!important}
-.feedback{display:none;margin-top:8px;font-weight:bold}.ok{color:#16803c}.bad{color:#d92d20}
-#submit,#again{width:100%;padding:16px;font-size:22px;font-weight:bold;border:0;border-radius:14px;background:#2563eb;color:#fff;cursor:pointer}
-#again{display:none;background:#52627d;margin-top:12px}
-#result{display:none;text-align:center;font-size:26px;font-weight:bold}
-.note{color:#52627d;font-size:17px}
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6f3; color: #1c2b22; }
+@media (prefers-color-scheme: dark) { body { background: #101814; color: #e8f0ea; } }
+.wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 28px; margin: 8px 0 4px; }
+.sub { color: #5c6f62; margin: 0 0 18px; }
+@media (prefers-color-scheme: dark) { .sub { color: #9db3a4; } }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.score { background: #e3efe6; border-radius: 999px; padding: 6px 14px; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .score { background: #1d2f24; } }
+.bar { height: 8px; background: #d8e2da; border-radius: 999px; overflow: hidden; margin: 10px 0 18px; }
+@media (prefers-color-scheme: dark) { .bar { background: #223028; } }
+.bar > div { height: 100%; background: #2e7d4f; width: 0%; transition: width .3s; }
+.card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+@media (prefers-color-scheme: dark) { .card { background: #182420; } }
+.topic { display: inline-block; background: #dcf2e3; color: #1e7a45; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 5px 12px; margin-bottom: 12px; }
+@media (prefers-color-scheme: dark) { .topic { background: #1e3a2a; color: #7fd6a4; } }
+.q { font-size: 22px; line-height: 1.45; margin: 0 0 18px; }
+.diagram { text-align: center; margin: 0 0 16px; }
+.diagram svg { max-width: 100%; height: auto; }
+.opt { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; font-size: 18px; padding: 14px 16px; margin: 0 0 10px; border: 2px solid #cdd8cf; border-radius: 12px; background: transparent; color: inherit; cursor: pointer; }
+.opt .letter { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 2px solid #cdd8cf; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.opt:hover:not(:disabled) { border-color: #2e7d4f; }
+.opt:disabled { cursor: default; }
+.opt.correct { border-color: #2e9e5b; background: #e2f5e9; }
+.opt.correct .letter { background: #2e9e5b; border-color: #2e9e5b; color: #fff; }
+.opt.wrong { border-color: #d64545; background: #fdeaea; }
+.opt.wrong .letter { background: #d64545; border-color: #d64545; color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .opt.correct { background: #14301f; }
+  .opt.wrong { background: #3a1a1a; }
+}
+.feedback { margin-top: 14px; font-size: 16px; line-height: 1.5; }
+.feedback .good { color: #1e7a45; font-weight: 700; }
+.feedback .bad { color: #d64545; font-weight: 700; }
+.btn { display: block; width: 100%; padding: 14px; margin-top: 16px; border: none; border-radius: 12px; background: #2e7d4f; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
+.btn.wa { background: #25d366; color: #fff; text-decoration: none; text-align: center; }
+.hidden { display: none; }
+.big { font-size: 40px; font-weight: 800; margin: 8px 0; }
+.muted { color: #5c6f62; }
+@media (prefers-color-scheme: dark) { .muted { color: #9db3a4; } }
+ul.topics { line-height: 1.8; }
 </style>
 </head>
-<body><div class="wrap">
-<div class="card"><h1>WHO vs WHOM</h1><p class="sub">English Grammar Worksheet • Asia 🌸</p>
-<p class="ar">اختاري الإجابة الصحيحة في كل سؤال، وبعد ما تخلصي الـ20 سؤال دوسي «سلّمي الإجابات» عشان تشوفي نتيجتك.</p>
-<label>Name:</label><input type="text" id="name" placeholder="Asia">
-<label>Date:</label><input type="text" id="date"></div>
-
-<div class="card remember"><b>Remember:</b><br>Who = He / She<br>Whom = Him / Her</div>
-<div id="quiz"></div>
-<div class="card" id="result"></div>
-<button id="submit">سلّمي الإجابات ✓ Submit</button>
-<button id="again">حاولي مرة تانية ↻ Try Again</button>
+<body>
+<div class="wrap">
+  <h1>Asia's English Quiz</h1>
+  <p class="sub">Who vs Whom · 20 questions · Remember: Who = He/She · Whom = Him/Her</p>
+  <div id="quiz-view">
+    <div class="top"><div id="q-count"></div><div class="score" id="score-pill">Score: 0</div></div>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <div class="card">
+      <span class="topic" id="q-topic"></span>
+      <p class="q" id="q-text"></p>
+      <div id="q-opts"></div>
+      <div class="feedback hidden" id="q-feedback"></div>
+      <button class="btn hidden" id="btn-next">Next</button>
+    </div>
+  </div>
+  <div id="results-view" class="hidden">
+    <div class="card">
+      <h2 style="margin-top:0">Your result</h2>
+      <div class="big" id="r-score"></div>
+      <p class="muted" id="r-note"></p>
+      <div id="r-topics"></div>
+      <a class="btn wa" id="btn-send" target="_blank" rel="noopener">Send my score to Baba</a>
+      <button class="btn" id="btn-again">Try again</button>
+    </div>
+  </div>
 </div>
 <script>
-const parts=[
-{t:"Part 1 – Choose Who or Whom (8 Marks)",ar:"اختاري Who أو Whom",qs:[
-"______ is your English teacher?",
-"The girl ______ helped me is very kind.",
-"The boy ______ I invited is my cousin.",
-"______ did you see at the mall?",
-"The student ______ the teacher gave a prize to was very happy.",
-"The man ______ lives next door is a doctor.",
-"To ______ did you send the message?",
-"The woman ______ we met yesterday is a famous writer."]},
-{t:"Part 2 – Complete the Sentences (6 Marks)",ar:"اكتبي Who أو Whom في الفراغ — هنا اختاريها بالضغط عليها",qs:[
-"The person ______ called me is my uncle.",
-"The friend ______ I visited yesterday was sick.",
-"______ is responsible for this mistake?",
-"The student to ______ the teacher gave a gift was happy.",
-"The doctor ______ treated my mother was very nice.",
-"______ are you waiting for?"]},
-{t:"Part 3 – Correct the Mistake (3 Marks)",ar:"صححي الكلمة الغلط — اختاري الكلمة الصحيحة",qs:[
-"The boy <b>whom</b> won the competition is my brother.",
-"The girl ______ called me yesterday is my friend.",
-"<b>Whom</b> is your favorite singer?"]},
-{t:"Part 4 – Challenge! (3 Marks)",ar:"اختاري الإجابة، وفكري في السبب: هل هي He/She ولا Him/Her؟",qs:[
-"The teacher ______ teaches English is very clever.",
-"The student ______ the principal praised received a certificate.",
-"The girl ______ gave me the book is my best friend."]}
-];
-// encoded answers (0=Who,1=Whom), not shown before submit
-const key=atob("MCwwLDEsMSwxLDAsMSwxLDAsMSwwLDEsMCwxLDAsMCwwLDAsMSww").split(",").map(Number);
-let n=0,answers={};
-const quiz=document.getElementById('quiz');
-parts.forEach(p=>{
- const c=document.createElement('div');c.className='card';
- c.innerHTML=`<h2>${p.t}</h2><p class="ar">${p.ar}</p>`;
- p.qs.forEach(q=>{n++;const i=n;
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML=`<div><b>${i}.</b> ${q}</div><div class="opts">
-   <button data-q="${i}" data-v="0">Who</button><button data-q="${i}" data-v="1">Whom</button></div>
-   <div class="feedback" id="f${i}"></div>`;
-  c.appendChild(d);});
- quiz.appendChild(c);});
-document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
- const q=b.dataset.q;answers[q]=+b.dataset.v;
- document.querySelectorAll(`button[data-q="${q}"]`).forEach(x=>x.classList.toggle('sel',x===b));});
-document.getElementById('date').value=new Date().toLocaleDateString('en-GB');
-let done=false;
-document.getElementById('submit').onclick=()=>{
- if(Object.keys(answers).length<20){alert('لسه فيه أسئلة ما اتجاوبتش — كمّلي الـ20 سؤال الأول 🌸');return;}
- let score=0;
- for(let i=1;i<=20;i++){
-  const right=answers[i]===key[i-1];if(right)score++;
-  document.querySelectorAll(`button[data-q="${i}"]`).forEach(x=>{
-   x.disabled=true;
-   if(+x.dataset.v===key[i-1])x.classList.add('right');
-   else if(+x.dataset.v===answers[i])x.classList.add('wrong');});
-  const f=document.getElementById('f'+i);f.style.display='block';
-  f.className='feedback '+(right?'ok':'bad');
-  f.textContent=right?'✓ Correct! أحسنتِ':'✗ Correct answer: '+(key[i-1]?'Whom':'Who');
- }
- const r=document.getElementById('result');r.style.display='block';
- r.innerHTML=`Score: ${score} / 20 ${score>=18?'🌟 Excellent!':score>=14?'👏 Very good!':'💪 Good try — review the green answers!'}
- `;
- document.getElementById('submit').style.display='none';
- document.getElementById('again').style.display='block';
- r.scrollIntoView({behavior:'smooth'});done=true;};
-document.getElementById('again').onclick=()=>location.reload();
-</script></body></html>
+const QUESTIONS = [{"id": 1, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "______ is your English teacher?", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject. You can answer: He/She is my teacher."}, {"id": 2, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "The girl ______ helped me is very kind.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of helped. She helped me."}, {"id": 3, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "The boy ______ I invited is my cousin.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "Whom is the object of invited. I invited him."}, {"id": 4, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "______ did you see at the mall?", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "Whom is the object of see. You saw him/her."}, {"id": 5, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "The student ______ the teacher gave a prize to was very happy.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "The teacher gave a prize to him/her, so use whom."}, {"id": 6, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "The man ______ lives next door is a doctor.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of lives. He lives next door."}, {"id": 7, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "To ______ did you send the message?", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "After to, use whom. You sent it to him/her."}, {"id": 8, "topic": "Part 1 \u00b7 Choose Who or Whom", "question": "The woman ______ we met yesterday is a famous writer.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "Whom is the object of met. We met her."}, {"id": 9, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "The person ______ called me is my uncle.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of called. He called me."}, {"id": 10, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "The friend ______ I visited yesterday was sick.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "Whom is the object of visited. I visited him/her."}, {"id": 11, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "______ is responsible for this mistake?", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject. He/She is responsible."}, {"id": 12, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "The student to ______ the teacher gave a gift was happy.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "After to, use whom. The teacher gave a gift to him/her."}, {"id": 13, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "The doctor ______ treated my mother was very nice.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of treated. He/She treated my mother."}, {"id": 14, "topic": "Part 2 \u00b7 Complete the Sentence", "question": "______ are you waiting for?", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "You are waiting for him/her, so use whom."}, {"id": 15, "topic": "Part 3 \u00b7 Correct the Mistake", "question": "Choose the correct word: The boy ______ won the competition is my brother.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of won. He won."}, {"id": 16, "topic": "Part 3 \u00b7 Correct the Mistake", "question": "Choose the correct word: The girl ______ called me yesterday is my friend.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of called. She called me."}, {"id": 17, "topic": "Part 3 \u00b7 Correct the Mistake", "question": "Choose the correct word: ______ is your favorite singer?", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject. He/She is your favorite singer."}, {"id": 18, "topic": "Part 4 \u00b7 Challenge", "question": "The teacher ______ teaches English is very clever.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of teaches. He/She teaches English."}, {"id": 19, "topic": "Part 4 \u00b7 Challenge", "question": "The student ______ the principal praised received a certificate.", "options": {"A": "Who", "B": "Whom"}, "answer": "B", "explanation": "Whom is the object of praised. The principal praised him/her."}, {"id": 20, "topic": "Part 4 \u00b7 Challenge", "question": "The girl ______ gave me the book is my best friend.", "options": {"A": "Who", "B": "Whom"}, "answer": "A", "explanation": "Who is the subject of gave. She gave me the book."}];
+let state = {answers:{}, current:0, done:false};
+function $(id){return document.getElementById(id);}
+function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+function scoreSoFar(){let n=0;QUESTIONS.forEach(q=>{if(state.answers[q.id]===q.answer)n++;});return n;}
+function render(){
+  if(state.done){showResults();return;}
+  $("quiz-view").classList.remove("hidden");$("results-view").classList.add("hidden");
+  const q=QUESTIONS[state.current];
+  $("q-count").textContent="Question "+(state.current+1)+" of "+QUESTIONS.length;
+  $("score-pill").textContent="Score: "+scoreSoFar();
+  $("bar-fill").style.width=(state.current/QUESTIONS.length*100)+"%";
+  $("q-topic").textContent=q.topic;
+  $("q-text").textContent=q.question;
+  const box=$("q-opts");box.innerHTML="";
+  const picked=state.answers[q.id];
+  ["A","B"].forEach(letter=>{
+    const b=document.createElement("button");b.className="opt";b.disabled=!!picked;
+    if(picked&&letter===q.answer)b.classList.add("correct");
+    if(picked===letter&&letter!==q.answer)b.classList.add("wrong");
+    const l=document.createElement("span");l.className="letter";l.textContent=letter;
+    const t=document.createElement("span");t.textContent=q.options[letter];
+    b.appendChild(l);b.appendChild(t);
+    if(!picked)b.onclick=()=>{state.answers[q.id]=letter;render();};
+    box.appendChild(b);
+  });
+  const fb=$("q-feedback"),next=$("btn-next");
+  if(picked){
+    fb.classList.remove("hidden");next.classList.remove("hidden");
+    next.textContent=state.current===QUESTIONS.length-1?"See my result":"Next";
+    fb.innerHTML=picked===q.answer?'<span class="good">Correct! Well done.</span><br>'+esc(q.explanation):'<span class="bad">Not quite.</span> The correct answer is '+q.options[q.answer]+'.<br>'+esc(q.explanation);
+  }else{fb.classList.add("hidden");next.classList.add("hidden");}
+}
+$("btn-next").onclick=()=>{state.current++;if(state.current>=QUESTIONS.length)state.done=true;render();};
+$("btn-again").onclick=()=>{state={answers:{},current:0,done:false};render();};
+function showResults(){
+  $("quiz-view").classList.add("hidden");$("results-view").classList.remove("hidden");
+  const score=scoreSoFar();
+  $("r-score").textContent=score+" / "+QUESTIONS.length;
+  const wrong=QUESTIONS.filter(q=>state.answers[q.id]!==q.answer);
+  const topics=[];wrong.forEach(q=>{if(!topics.includes(q.topic))topics.push(q.topic);});
+  if(topics.length===0){$("r-note").textContent="Amazing — you got everything right!";$("r-topics").innerHTML="";}
+  else{$("r-note").textContent="Topics to practise:";$("r-topics").innerHTML="<ul class='topics'>"+topics.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul>";}
+  let msg="Hi Baba! I finished my English quiz (Who vs Whom): Asia — "+score+"/"+QUESTIONS.length+".";
+  msg+=topics.length===0?" I got everything right!":" Topics to practise: "+topics.join(", ")+".";
+  $("btn-send").href="https://wa.me/?text="+encodeURIComponent(msg);
+}
+render();
+</script>
+</body>
+</html>
